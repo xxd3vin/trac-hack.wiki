@@ -2,6 +2,13 @@ Welcome to the trac-hack wiki!
 
 ## multiple sender
 
+When free email servier limit the daily mail count, we could register a lot email to send notification:
+- trac_notification1@foo.org
+- trac_notification2@foo.org
+- trac_notification3@foo.org
+- ...
+- trac_notification{n}@foo.org
+
 ```
 [root@glue trac]# pwd
 /usr/lib/python2.6/site-packages/Trac-1.0-py2.6.egg/trac
@@ -52,4 +59,16 @@ Welcome to the trac-hack wiki!
          self.from_email = from_email or self.replyto_email
          self.from_name = from_name
          if not self.from_email and not self.replyto_email:
+```
+
+```
+/home/trac/conf/trac.ini
+```
+
+```
+smtp_from = trac_notification*@foo.org
+...
+smtp_replyto = trac_notification*@foo.org
+...
+smtp_user = trac_notification*@foo.org
 ```
